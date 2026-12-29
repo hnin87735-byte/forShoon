@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For shoon's bd present 💗</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+ margin:0;
+ font-family:Georgia,serif;
+ text-align:center;
+ color:#a83e70;
+ background:linear-gradient(135deg,#ffe5f0,#ffc1da,#fff0f6);
+ overflow-x:hidden;
+}
+
+.page {
+ display:none;
+ min-height:100vh;
+ padding:35px 17px;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ animation:fade .7s;
+}
+.page.active {display:flex;}
+
+@keyframes fade {
+ from {opacity:0;transform:translateY(15px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+.card {
+ width:100%;
+ max-width:480px;
+ padding:28px 20px;
+ background:#ffffffd9;
+ border:2px solid white;
+ border-radius:28px;
+ box-shadow:0 10px 35px #d76c9b44;
+}
+
+h1 {color:#e65d9b;font-size:30px;}
+h2 {color:#d95791;}
+p {line-height:1.8;}
+
+.big {font-size:65px;margin:15px;}
+
+button {
+ border:0;
+ padding:13px 23px;
+ margin:9px 4px;
+ border-radius:30px;
+ background:#e96fa6;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+}
+
+button:hover {background:#d94f8e;}
+
+button:disabled {
+ background:#d9a9be;
+ cursor:not-allowed;
+}
+
+input,textarea {
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ border:2px solid #f5bad2;
+ border-radius:14px;
+ background:#fff8fb;
+ color:#a83e70;
+}
+
+textarea {min-height:130px;}
+
+.option {
+ display:block;
+ width:100%;
+ background:#fff0f6;
+ color:#b04477;
+ border:2px solid #f5b5d0;
+}
+
+.option.selected {
+ background:#e96fa6;
+ color:white;
+}
+
+.option:disabled { opacity:1; }
+
+.gallery {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin:15px 0;
+}
+
+.gallery img,.gallery video {
+ width:100%;
+ border-radius:15px;
+ border:3px solid white;
+}
+
+.gallery img {aspect-ratio:1;object-fit:cover;}
+.gallery video {background:#f5c5da;}
+
+.progress {
+ font-size:13px;
+ color:#d95791;
+ letter-spacing:2px;
+}
+
+.envelope {
+ font-size:100px;
+ cursor:pointer;
+ animation:float 2s infinite;
+}
+
+@keyframes float {
+ 50% {transform:translateY(-12px)}
+}
+
+.heart {
+ position:fixed;
+ top:-30px;
+ pointer-events:none;
+ animation:fall 6s linear;
+ z-index:10;
+}
+
+@keyframes fall {
+ to {transform:translateY(110vh) rotate(360deg)}
+}
+
+#feedback {
+ min-height:28px;
+ color:#d64e8c;
+ font-weight:bold;
+}
+
+.hidden {display:none!important;}
+.small {font-size:12px;color:#c16b91;}
+</style>
+</head>
+
+<body>
+
+
+
+<audio id="music" loop>
+    <source src="audio/@TheMarias_-_No_One_Noticed__Lyrics_(128k).mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="document.getElementById('music').play()">
+    🎵 Play Music
+</button>
+
+<button onclick="document.getElementById('music').pause()">
+    🔇 Pause Music
+</button>" 
+
+
+
+<section class="page active" id="p1">
+ <div class="card">
+  <div class="big">🎀💗</div>
+  <h1>Hey Shoon!</h1>
+  <p>I made something special just for you.</p>
+  <p>Are you ready for your little surprise?</p>
+  <button type="button" id="startBtn">YES! Open it 💌</button>
+  <p class="small">Made with love ♡<br>birthday present nww<br>it's take 3 hours </p>
+ </div>
+</section>
+
+<section class="page" id="p2">
+ <div class="card">
+  <h1>Happy Birthday Shoon!</h1>
+  <p>First, let's make a birthday wish.</p>
+  <div class="big" id="cake">🎂</div>
+  <p id="cakeText">Tap the cake to blow the candles!</p>
+  <button type="button" id="cakeNext" disabled>Next Surprise →</button>
+ </div>
+</section>
+
+<section class="page" id="p3">
+ <div class="card">
+  <div class="progress" id="quizProgress"></div>
+  <div class="big">🦋</div>
+  <h1 id="question">Question</h1>
+  <div id="answers"></div>
+  <p id="feedback"></p>
+  <button type="button" id="checkBtn">Submit Answer 💗</button>
+  <button type="button" id="nextQuiz" class="hidden">Next Question →</button>
+ </div>
+</section>
+
+<section class="page" id="p4">
+ <div class="card">
+  <div class="big">📸</div>
+  <h1>Beautiful MaMa</h1>
+  <p>TimeFlies♡</p>
+  <input type="file" id="photoInput" accept="image/*" multiple>
+  <div class="gallery" id="photos">
+    <img src="image/photo_2026-12-28_16-47-09.jpg" alt="Shoon">
+    <img src="image/photo_2026-12-28_16-47-17.jpg" alt="Shoon">
+    <img src="image/photo_2026-12-28_16-49-26.jpg" alt="Shoon">
+    <img src="image/photo_2026-12-28_16-49-18.jpg" alt="Shoon">
+    <img src="image/photo_2026-12-28_16-49-33.jpg" alt="Shoon">
+    
+
+  </div>
+  <button type="button" onclick="go(5)">Next →</button>
+ </div>
+</section>
+
+<section class="page" id="p5">
+<div class="card">
+  <div class="big">🎥</div>
+  <h1>MaMa HlaHla</h1>
+  <p>သူပါပေါ့</p>
+  <input type="file" id="videoInput" accept="video/*" multiple>
+  <div class="gallery" id="videos">
+    <video src="video/601d411d147a4f9093dfe7140a8c367e.mp4" controls></video>
+  </div>
+  <button type="button" onclick="go(6)">Next →</button>
+ </div>
+</section>
+
+<section class="page" id="p6">
+ <div class="card">
+  <h1>A Secret Letter 💌</h1>
+  <p>There's something I want you to read...</p>
+  <div class="envelope" id="envelope">💌</div>
+  <p id="envelopeText">Tap the envelope to open!</p>
+  <button type="button" id="letterNext" class="hidden">Continue →</button>
+ </div>
+</section>
+
+<section class="page" id="p7">
+ <div class="card">
+  <div class="big">🌷</div>
+  <h1>Dear Shoon,</h1>
+  <div id="letterContent" style="white-space:pre-line;line-height:2"></div>
+  <button type="button" onclick="go(8)">One Last Surprise →</button>
+ </div>
+</section>
+
+<section class="page" id="p8">
+ <div class="card">
+  <div class="big">🌸🦋💗</div>
+  <h1>Happy Birthday Shoon!</h1>
+  <h2>သူ့ကိုသတိရသေးလား?</h2>
+  <p>
+   May this new chapter bring you endless happiness,
+   beautiful memories and wonderful surprises.
+  </p>
+  <div class="big">🎂🎀🌷</div>
+  <h2>With lots of love</h2><br>
+  <h1>i hope u like my lovely present</h1>
+  <button type="button" onclick="location.reload()">Replay ↻</button>
+ </div>
+</section>
+
+<script>
+const questions = [
+ { q:"What's my favorite color? 💗", options:["Pink","Red","Black","Purple"], answer:1 },
+ { q:"What makes me happiest? 🌷", options:["Music","Food","movie","All of them"], answer:3 },
+ { q:"When's my birthday?", options:["2Jan","4mar","2Feb","NoneOfThese"], answer:3 },
+ { q:"Do you know how special I'm? 🦋", options:["Of course!","Maybe","Not really","I don't know"], answer:0}
+];
+
+const birthdayLetter = `Dear Shoon,
+
+Happy Birthday! 💗
+ဘက်ဒေးမှာဟက်ပီးပါစေငယ်ချင်း
+I hope your life is always filled with happiness.
+May all your dreams come true.
+Thank you for being such a wonderful person.
+
+Keep smiling and enjoy your special day!
+
+With love,
+Your CUTE friend ♡`;
+
+let page = 1;
+let qIndex = 0;
+let selected = null;
+let unlocked = false;
+let candleBlown = false;
+let envelopeOpened = false;
+
+function go(n) {
+ if (n === 3 && !candleBlown) return;
+ if (n === 4 && qIndex !== questions.length) return;
+ if (n === 7 && !envelopeOpened) return;
+
+ document.getElementById("p" + page).classList.remove("active");
+ page = n;
+ document.getElementById("p" + page).classList.add("active");
+ window.scrollTo(0, 0);
+}
+
+document.getElementById("startBtn").addEventListener("click", () => go(2));
+
+document.getElementById("cake").addEventListener("click", () => {
+ if (candleBlown) return;
+ candleBlown = true;
+ document.getElementById("cake").innerHTML = "🎂✨";
+ document.getElementById("cakeText").innerText = "Yay! Make a beautiful wish! 💗";
+ document.getElementById("cakeNext").disabled = false;
+});
+
+document.getElementById("cakeNext").addEventListener("click", () => go(3));
+
+function showQuestion() {
+ const q = questions[qIndex];
+ selected = null;
+ unlocked = false;
+
+ document.getElementById("quizProgress").innerText = "QUESTION " + (qIndex + 1) + " / " + questions.length;
+ document.getElementById("question").innerText = q.q;
+ document.getElementById("feedback").innerText = "";
+ document.getElementById("checkBtn").classList.remove("hidden");
+ document.getElementById("nextQuiz").classList.add("hidden");
+
+ const area = document.getElementById("answers");
+ area.innerHTML = "";
+
+ q.options.forEach((option, i) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "option";
+  btn.innerText = option;
+  btn.addEventListener("click", () => {
+   if (unlocked) return;
+   selected = i;
+   document.querySelectorAll(".option").forEach(b => b.classList.remove("selected"));
+   btn.classList.add("selected");
+  });
+  area.appendChild(btn);
+ });
+}
+document.getElementById("checkBtn").addEventListener("click", () => {
+ if (selected === null) {
+  document.getElementById("feedback").innerText = "Choose an answer first! 💗";
+  return;
+ }
+ if (selected === questions[qIndex].answer) {
+  unlocked = true;
+  document.getElementById("feedback").innerText = "Correct! You're amazing! 🎉";
+  document.getElementById("checkBtn").classList.add("hidden");
+  document.getElementById("nextQuiz").classList.remove("hidden");
+  document.querySelectorAll(".option").forEach(b => b.disabled = true);
+ } else {
+  document.getElementById("feedback").innerText = "Oops! Try again 💕";
+ }
+});
+
+document.getElementById("nextQuiz").addEventListener("click", () => {
+ if (!unlocked) return;
+ qIndex++;
+ if (qIndex >= questions.length) go(4);
+ else showQuestion();
+});
+
+document.getElementById("envelope").addEventListener("click", () => {
+ if (envelopeOpened) return;
+ envelopeOpened = true;
+ document.getElementById("envelope").innerText = "💗";
+ document.getElementById("envelopeText").innerText = "Your special letter is waiting!";
+ document.getElementById("letterNext").classList.remove("hidden");
+});
+
+document.getElementById("letterNext").addEventListener("click", () => go(7));
+
+document.getElementById("letterContent").innerText = birthdayLetter;
+
+document.getElementById("photoInput").addEventListener("change", function() {
+
+ const area = document.getElementById("photos");
+
+ [...this.files].forEach(file => {
+
+  const img = document.createElement("img");
+
+  img.src = URL.createObjectURL(file);
+  img.style.width = "100%";
+  img.style.borderRadius = "15px";
+  img.style.objectFit = "cover";
+
+  area.appendChild(img);
+
+ });
+
+ this.value = "";
+
+});
+
+
+document.getElementById("videoInput").addEventListener("change", function() {
+ const area = document.getElementById("videos");
+ area.innerHTML = "";
+ [...this.files].forEach(file => {
+  const video = document.createElement("video");
+  video.src = URL.createObjectURL(file);
+  video.controls = true;
+  area.appendChild(video);
+ });
+});
+
+setInterval(() => {
+ const el = document.createElement("div");
+ el.className = "heart";
+ el.innerText = ["💗","💕","🌸","🦋","✨"][Math.floor(Math.random() * 5)];
+ el.style.left = Math.random() * 100 + "vw";
+ el.style.fontSize = "20px";
+ el.style.animationDuration = (4 + Math.random() * 4) + "s";
+ document.body.appendChild(el);
+ setTimeout(() => el.remove(), 8000);
+}, 500);
+
+
+
+showQuestion();
+</script>
+</body>
+</html>
